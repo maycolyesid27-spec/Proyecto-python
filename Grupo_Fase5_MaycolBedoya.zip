@@ -1,0 +1,64 @@
+#Nombre: maycol Yesid Bedoya Moreno 
+#Grupo:213022_238
+#programa:Ingenieria en inteligencia artificial y ciencias de datos 
+#centro: Quibdó
+
+def calcular_precio_final(categoria, precio_base, categoria_objetivo, umbral_precio):
+    """
+    Calcula el precio final de un producto aplicando un 15 % de descuento
+    si pertenece a la categoría objetivo y supera el umbral de precio base.
+    """
+    if categoria.lower() == categoria_objetivo.lower() and precio_base > umbral_precio:
+        descuento = precio_base * 0.15
+        return precio_base - descuento
+    return precio_base
+
+
+def generar_reporte_menu(menu, categoria_objetivo, umbral_precio):
+    """
+    Recorre la matriz del menú y muestra en consola el nombre del producto,
+    su precio base y el precio final luego de evaluar la promoción.
+    """
+    print("=" * 65)
+    print(f"REPORTE DE PROMOCIONES DEL MENÚ")
+    print(f"Categoría en promoción: {categoria_objetivo} | Precio base > ${umbral_precio:,.0f}")
+    print("=" * 65)
+    print(f"{'Producto':<28} {'Precio Base':>15} {'Precio Final':>18}")
+    print("-" * 65)
+
+    for producto in menu:
+        nombre = producto[0]
+        categoria = producto[1]
+        precio_base = producto[2]
+
+        precio_final = calcular_precio_final(
+            categoria, precio_base, categoria_objetivo, umbral_precio
+        )
+
+        print(f"{nombre:<28} ${precio_base:>14,.0f} ${precio_final:>17,.0f}")
+
+    print("=" * 65)
+
+
+def main():
+    # Matriz del menú: [Nombre del producto, Categoría, Precio base] (mínimo 6 productos)
+    menu_restaurante = [
+        ["Bandeja Paisa", "Plato fuerte", 38000],
+        ["Cazuela de Mariscos", "Plato fuerte", 45000],
+        ["Arroz con Pollo", "Plato fuerte", 26000],
+        ["Empanadas Vallunas (x4)", "Entrada", 14000],
+        ["Jugo Natural en Leche", "Bebida", 9000],
+        ["Cheesecake de Maracuyá", "Postre", 16000],
+        ["Churrasco a la Parrilla", "Plato fuerte", 42000],
+    ]
+
+    # Parámetros de la promoción previamente definidos
+    categoria_objetivo = "Plato fuerte"
+    umbral_precio = 30000
+
+    # Ejecución del reporte
+    generar_reporte_menu(menu_restaurante, categoria_objetivo, umbral_precio)
+
+
+if __name__ == "__main__":
+    main()
